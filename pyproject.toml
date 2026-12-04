@@ -1,0 +1,24 @@
+[project]
+name = "attack-rag"
+version = "0.1.0"
+description = "Retrieval-augmented generation over MITRE ATT&CK for alert triage, with a citation guard and retrieval evaluation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Emil Eminov" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=2.2"]
+llm = ["anthropic>=0.40"]
+dev = ["pytest"]
+
+[project.scripts]
+attack-rag = "attack_rag.cli:main"
+
+[tool.setuptools]
+packages = ["attack_rag"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
