@@ -42,9 +42,13 @@ ATT&CK records thousands of real observations such as "APT29 has used encoded Po
 | Retriever | Recall@1 | Recall@5 | Recall@10 | MRR | Family Recall@5 |
 |---|---|---|---|---|---|
 | bm25 | 0.270 | 0.479 | 0.588 | 0.362 | 0.587 |
+| dense | 0.296 | 0.566 | 0.688 | 0.414 | 0.662 |
+| hybrid | 0.341 | 0.607 | 0.714 | 0.450 | 0.684 |
 
 1000 held-out procedure examples per retriever.
 <!-- /EVAL -->
+
+Hybrid retrieval wins on every metric: the right technique is in the top 5 for 60.7% of queries, against 47.9% for keywords alone and 56.6% for embeddings alone. The two retrievers fail on different queries, so fusing them helps more than either one improves on its own.
 
 *Recall@k*: the exact technique (for example T1055.011) is in the top k. *MRR*: mean reciprocal rank of the exact technique within the top 10. *Family Recall@5*: the right parent technique (T1055) is in the top 5. The `retrieval-eval` job in CI reruns this table on every push.
 
