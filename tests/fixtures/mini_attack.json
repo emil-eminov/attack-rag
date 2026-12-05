@@ -1,0 +1,199 @@
+{
+ "type": "bundle",
+ "id": "bundle--fixture",
+ "objects": [
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--1",
+   "name": "Multi-Factor Authentication Request Generation",
+   "description": "Adversaries may attempt to bypass multi-factor authentication (MFA) mechanisms by generating MFA requests sent to users. Adversaries may abuse the automatic generation of push notifications to MFA services such as Duo Push or Okta Verify to have the user grant access to their account. Repeated push notifications can cause MFA fatigue.(Citation: Mandiant MFA)",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "credential-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1621"
+    }
+   ]
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--2",
+   "name": "Brute Force",
+   "description": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown. Without knowledge of the password, an adversary may systematically guess the password using a repetitive mechanism.",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "credential-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1110"
+    }
+   ]
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--3",
+   "name": "Password Spraying",
+   "description": "Adversaries may use a single or small list of commonly used passwords against many different accounts to attempt to acquire valid account credentials. Password spraying uses one password against many accounts to avoid account lockouts.",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "credential-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1110.003"
+    }
+   ],
+   "x_mitre_is_subtechnique": true
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--4",
+   "name": "LSASS Memory",
+   "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service ([LSASS](https://attack.mitre.org/software/S0001)). Tools such as procdump or <code>comsvcs.dll</code> MiniDump can dump lsass memory.",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "credential-access"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1003.001"
+    }
+   ],
+   "x_mitre_is_subtechnique": true
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--5",
+   "name": "PowerShell",
+   "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell can download and run executables from the Internet, often with encoded commands to hide intent.",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059.001"
+    }
+   ],
+   "x_mitre_is_subtechnique": true
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--6",
+   "name": "Old Revoked Technique",
+   "description": "This technique was revoked and must not be indexed.",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T9999"
+    }
+   ],
+   "revoked": true
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--7",
+   "name": "Old Deprecated Technique",
+   "description": "This technique is deprecated.",
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T9998"
+    }
+   ],
+   "x_mitre_deprecated": true
+  },
+  {
+   "type": "intrusion-set",
+   "id": "intrusion-set--1",
+   "name": "Demo Group"
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--1",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--1",
+   "description": "[Demo Group](https://attack.mitre.org/groups/G0001) has flooded victims with MFA push requests until one was approved.(Citation: Demo)"
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--2",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--3",
+   "description": "Demo Group has tried one common password against hundreds of accounts."
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--3",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--4",
+   "description": "Demo Group dumped LSASS process memory with procdump to harvest credentials."
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--4",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--5",
+   "description": "Demo Group ran encoded PowerShell commands to download a second stage."
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--5",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--2",
+   "description": "Too short."
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--6",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--6",
+   "description": "Demo Group used a revoked technique in a long enough sentence here."
+  },
+  {
+   "type": "relationship",
+   "id": "relationship--7",
+   "relationship_type": "uses",
+   "source_ref": "intrusion-set--1",
+   "target_ref": "attack-pattern--1",
+   "description": "A deprecated relationship that should be dropped from the eval set.",
+   "x_mitre_deprecated": true
+  }
+ ]
+}
