@@ -1,0 +1,36 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install numpy pytest
+      - run: python -m pytest -q
+
+  retrieval-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU-only torch keeps the job small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dense]"
+      - run: python -m attack_rag build
+      - name: Evaluate BM25, dense and hybrid on 1,000 held-out procedure examples
+        run: |
+          python -m attack_rag eval --retrievers bm25 dense hybrid -n 1000 | tee eval.md
+          cat eval.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Extractive answer smoke test
+        run: python -m attack_rag ask "user approved one of 20 MFA push prompts at 2am" --retriever hybrid --no-llm
